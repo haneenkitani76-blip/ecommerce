@@ -1,20 +1,23 @@
-import { CircularProgress, Typography } from '@mui/material/CircularProgress';
-import { Typography } from '@mui/material/Typography';
-import { useQuery } from '@tanstack/react-query';
+
 import axios from 'axios'
 import React from 'react'
-import  useCategories from "../../hooks/useCategories";
-import { reach } from 'yup';
+import { CircularProgress, Typography,Box } from '@mui/material'
+import { Category } from '@mui/icons-material'
+import useCategories from "../../hooks/useCategories";
 
 export default function Categories() {
-
-const {data,isLoading,isError,erorr} = useCategories()
    
-if(isLoading) return <CircularProgress/>
-if(isError) return <Typography color="red">{erorr}</Typography>
-return(
+      const {data,isError,isLoading,error} = useCategories();
+    if(isLoading) return <CircularProgress/>
+    if (isError) return <Typography color="error">{error.message} </Typography>
+  return (
     <div>
-        {data.response.map( (category)=><Box> <Typography>{category.name}</Typography> </Box> )}
-        )
+    {data.response.data.map ((Category) => (<Box>  
+    <Typography>{Category.name}</Typography>  </Box>) 
+)} 
     </div>
-)}
+  )
+}
+
+
+
