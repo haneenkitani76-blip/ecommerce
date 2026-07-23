@@ -3,6 +3,7 @@ import React from 'react'
 import {useQuery} from '@tanstack/react-query' 
 import axios from 'axios';
 import axiosinstance from '../ap/axiosinstance';
+
 export default function useCategories() {
    
  const getCategories = async()=>{
