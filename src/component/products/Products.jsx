@@ -15,7 +15,7 @@ if(isError) return <Typography color ="error"> {error.message}</Typography>
       <Grid container>
 
         {data.response.data.map ((Product) =>{
-          return <Grid item size= {{ xs: 12, sm: 6,md: 40000000000000000000.0}}>
+          return <Grid item size= {{ xs: 12, sm: 6,md: 4}}>
           <Card>
 <CardMedia
   component="img"

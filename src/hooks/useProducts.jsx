@@ -3,15 +3,14 @@ import axiosinstance from '../ap/axiosinstance'
 import { useQuery } from '@tanstack/react-query';
 
 
-  export default function useProducts(){
+  export default function useProducts(id){
+
     const getProducts = async ()=>{
-      const response = await axiosinstance.get(`/Products`, {
-  
-        } );
+      const response = await axiosinstance.get (`/Products/${id}`); 
     return response.data; 
-};
+}
 const query = useQuery({
-  queryKey:["products"],
+  queryKey:["product"],
   queryFn :getProducts,
   staleTime:1000 * 60 * 5,
 });

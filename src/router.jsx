@@ -5,6 +5,8 @@ import Products from "./pages/Products/Products";
 import Cart from "./pages/Cart/Cart";
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
+import ProductDetails from "./pages/Products/ProductDetalis";
+
 const router = createBrowserRouter([
   {
     path: "/",
@@ -19,6 +21,11 @@ const router = createBrowserRouter([
         path:"Products",
         element:<Products/>,
         
+      },
+
+      {
+      path:"Products/:id",
+      element:<ProductDetails/>
       },
       {
         path:"Cart",
